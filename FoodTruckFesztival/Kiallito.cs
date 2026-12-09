@@ -24,14 +24,13 @@ namespace FoodTruckFesztival
         public int FizetendoOsszeg()
         {
             double alap = 1500 * AlapTeruletNm*FoglaltNapok;
-            if (Aramigeny) { alap += 6000 * FoglaltNapok; }
-            if (FoglaltNapok >= 4) { alap=alap*0.9; }
+            if (Aramigeny) { alap += 6000 * FoglaltNapok;}
+            if (FoglaltNapok >= 4) { alap*=0.9;}
             return (int)alap;
-
         }
         public override string ToString()
         {
-            return $"{FurgonNev} ({Kategoria}): {FoglaltNapok} nap, {AlapTeruletNm} nm [{((Aramigeny) ? "Árammal" : "Áram nélkül")}] - Fizetendő: {FizetendoOsszeg} Ft";
+            return $"{FurgonNev} ({Kategoria}): {FoglaltNapok} nap, {AlapTeruletNm} nm [{((Aramigeny) ? "Árammal" : "Áram nélkül")}] - Fizetendő: {FizetendoOsszeg()} Ft";
         }
 
     }
